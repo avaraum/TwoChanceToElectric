@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>БиоЛом — Вторая жизнь старого железа</title>
-    <!-- Подключаем внешний CSS -->
     <link rel="stylesheet" href="style.css">
-    <!-- Шрифты -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;900&display=swap" rel="stylesheet">
@@ -17,31 +15,25 @@
         <a onclick="openTab('home')">Главная</a>
         <a onclick="openTab('problem')">Проблема</a>
         <a onclick="openTab('bio')">Биология</a>
-        <a onclick="openTab('it')">ИТ-решение</a>
+        <a onclick="openTab('it')">Оценка детали</a>
         <a onclick="openTab('economy')">Экономика</a>
     </nav>
 
-    <!-- Вкладка 1: Главная -->
+    <!-- Главная -->
     <div id="home" class="tab-content active">
         <div class="hero">
-            <div class="polaroid left">
-                <img src="https://images.unsplash.com/photo-1592890288564-76628a30a657?auto=format&fit=crop&w=400&q=80" alt="Старый смартфон">
-            </div>
             <h1>
-                <span>“БиоЛом”</span>
+                <span class="brand">“Биолом”</span>
                 Вторая жизнь<br>старого железа
             </h1>
             <div class="subtitle">
-                Антонов Артур, Шубин Захар<br>
-                <span>Группа П-225 | Пермь — 2026</span>
-            </div>
-            <div class="polaroid right">
-                <img src="https://images.unsplash.com/photo-1555617981-dac3880eac6e?auto=format&fit=crop&w=400&q=80" alt="Зеленая плата">
+                Антонов Артур, Шубин Захар — П-225<br>
+                <span>Пермь — 2026</span>
             </div>
         </div>
     </div>
 
-    <!-- Вкладка 2: Проблема -->
+    <!-- Проблема -->
     <div id="problem" class="tab-content">
         <h2 class="page-title">Экологическая проблема</h2>
         <div class="text-block">
@@ -54,70 +46,81 @@
         </div>
     </div>
 
-    <!-- Вкладка 3: Биология -->
+    <!-- Биология -->
     <div id="bio" class="tab-content">
         <h2 class="page-title">Биотехнологии</h2>
         <div class="text-block">
             <h3>Биовыщелачивание</h3>
-            <p>Вместо токсичной пирометаллургии мы используем бактерии. Штаммы, выделенные из электронных отходов, способны извлекать до 95% меди и 96% серебра из измельченных плат за 5 дней. Это экологичная альтернатива сжиганию.</p>
+            <p>Вместо токсичной пирометаллургии используются бактерии. Штаммы, выделенные из электронных отходов, извлекают до 95% меди и 96% серебра из измельчённых плат за 5 дней.</p>
         </div>
         <div class="text-block">
             <h3>Биоиндикация почв</h3>
-            <p>Микробные биомаркеры (активность нитрификации, дыхание бактерий) чувствительны к тяжелым металлам. Это позволяет нам не только перерабатывать мусор, но и проводить точный экологический мониторинг загрязненных территорий Перми.</p>
+            <p>Микробные биомаркеры (активность нитрификации, дыхание бактерий) чувствительны к тяжёлым металлам. Это позволяет проводить мониторинг загрязнённых территорий Перми и контролировать рекультивацию.</p>
         </div>
     </div>
 
-    <!-- Вкладка 4: ИТ-решение (Калькулятор) -->
+    <!-- Оценка детали -->
     <div id="it" class="tab-content">
-        <h2 class="page-title">ИТ-платформа</h2>
-        <div class="text-block" style="text-align: center;">
-            <h3>Калькулятор оценки</h3>
-            <p style="margin-bottom: 20px;">Выберите тип устройства и его состояние, чтобы узнать остаточную стоимость и экослед.</p>
-            
-            <div class="calc-form">
-                <select id="deviceType">
-                    <option value="0.15">Смартфон (150 г)</option>
-                    <option value="0.08">Батарейки (80 г)</option>
-                    <option value="0.30">Провода и кабели (300 г)</option>
-                    <option value="1.20">Ноутбук (1.2 кг)</option>
-                    <option value="2.50">Системный блок (2.5 кг)</option>
-                </select>
+        <h2 class="page-title">Оценка детали</h2>
 
-                <select id="deviceState">
-                    <option value="1">Рабочее (есть детали)</option>
-                    <option value="0.5">Частично рабочее</option>
-                    <option value="0.1">Не рабочее (только лом)</option>
-                </select>
-
-                <input type="number" id="qty" value="1" min="1" max="100" placeholder="Кол-во, шт.">
-
-                <button class="btn" onclick="calculateEco()">Рассчитать</button>
+        <div class="estimator">
+            <div class="estimator-left">
+                <label for="partPhoto" class="upload-box" id="uploadBox">
+                    <span class="upload-title">Загрузить фото детали</span>
+                    <span class="upload-sub">Нажмите или перетащите файл</span>
+                    <input type="file" id="partPhoto" accept="image/*">
+                </label>
+                <img id="photoPreview" alt="Фото детали">
+                <div id="fileInfo" class="file-info"></div>
             </div>
 
-            <div id="resultBox" style="display: none; margin-top: 30px; padding: 25px; background: #f8f9fa; border-radius: 12px; border: 2px solid #a5d6a7; text-align: left;">
-                <p style="font-weight: 900; font-size: 20px; margin-bottom: 15px; color: var(--accent-green); text-align: center;">Результат расчета</p>
-                <div id="resultText" style="font-size: 16px; line-height: 1.8;"></div>
+            <div class="estimator-right">
+                <label class="field-label" for="partType">Тип детали</label>
+                <select id="partType">
+                    <option value="pcb">Плата (материнская / плата смартфона)</option>
+                    <option value="screen">Экран / дисплей</option>
+                    <option value="battery">Аккумулятор / батарея</option>
+                    <option value="chip">Чип / память / SSD</option>
+                    <option value="psu">Блок питания / провода</option>
+                    <option value="case">Корпус / кулер / механика</option>
+                </select>
+
+                <label class="field-label" for="partState">Состояние</label>
+                <select id="partState">
+                    <option value="1">Рабочая</option>
+                    <option value="0.5">Частично рабочая / на ремонт</option>
+                    <option value="0.15">Нерабочая / донор (на переработку)</option>
+                </select>
+
+                <label class="field-label" for="partQty">Количество, шт.</label>
+                <input type="number" id="partQty" value="1" min="1" max="500">
+
+                <button class="btn" onclick="calculatePart()">Оценить деталь</button>
             </div>
+        </div>
+
+        <div id="resultBox" class="result-box">
+            <p class="result-title">Результат оценки</p>
+            <div id="resultText"></div>
         </div>
     </div>
 
-    <!-- Вкладка 5: Экономика -->
+    <!-- Экономика -->
     <div id="economy" class="tab-content">
         <h2 class="page-title">Экономическая выгода</h2>
         <div class="text-block">
             <h3>Рынок и ниша</h3>
-            <p>Рынок переработки электронного лома в России вырос с 10,6 млрд рублей в 2020 году до 34,2 млрд рублей в 2025 году. При этом география рынка смещена в Москву и Подмосковье. Пермский край в числе лидеров отсутствует, что создает свободную нишу для локального игрока.</p>
+            <p>Рынок переработки электронного лома в России вырос с 10,6 млрд рублей в 2020 году до 34,2 млрд рублей в 2025 году. География рынка смещена в Москву и Подмосковье — Пермский край в числе лидеров отсутствует, что создаёт нишу для локального игрока.</p>
         </div>
         <div class="text-block">
             <h3>Источники дохода</h3>
-            <p>1. Продажа извлеченных металлов (медь, серебро) по ценам аффинажных заводов.<br>
-               2. Продажа рабочих комплектующих (платы, экраны) ремонтным мастерским Перми.<br>
+            <p>1. Продажа извлечённых металлов (медь, серебро) по ценам аффинажных заводов.<br>
+               2. Продажа рабочих комплектующих ремонтным мастерским Перми.<br>
                3. Платные услуги биоиндикации для муниципалитетов.<br>
                4. Грантовая поддержка (Президентский фонд природы в 2025 году выделил пермским экологам 17 млн рублей).</p>
         </div>
     </div>
 
-    <!-- Подключаем внешний JS -->
     <script src="script.js"></script>
 </body>
 </html>
