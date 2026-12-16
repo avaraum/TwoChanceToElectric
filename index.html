@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>БиоЛом — Вторая жизнь старого железа</title>
+    <!-- Подключаем внешний CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav>
+        <a onclick="openTab('home')">Главная</a>
+        <a onclick="openTab('problem')">Проблема</a>
+        <a onclick="openTab('bio')">Биология</a>
+        <a onclick="openTab('it')">ИТ-решение</a>
+        <a onclick="openTab('economy')">Экономика</a>
+    </nav>
+
+    <!-- Вкладка 1: Главная -->
+    <div id="home" class="tab-content active">
+        <div class="hero">
+            <div class="polaroid left">
+                <img src="https://images.unsplash.com/photo-1592890288564-76628a30a657?auto=format&fit=crop&w=400&q=80" alt="Старый смартфон">
+            </div>
+            <h1>
+                <span>“БиоЛом”</span>
+                Вторая жизнь<br>старого железа
+            </h1>
+            <div class="subtitle">
+                Антонов Артур, Шубин Захар<br>
+                <span>Группа П-225 | Пермь — 2026</span>
+            </div>
+            <div class="polaroid right">
+                <img src="https://images.unsplash.com/photo-1555617981-dac3880eac6e?auto=format&fit=crop&w=400&q=80" alt="Зеленая плата">
+            </div>
+        </div>
+    </div>
+
+    <!-- Вкладка 2: Проблема -->
+    <div id="problem" class="tab-content">
+        <h2 class="page-title">Экологическая проблема</h2>
+        <div class="text-block">
+            <h3>Загрязнение территорий</h3>
+            <p>В Пермском крае остро стоит проблема несанкционированных свалок. Одна из крупнейших — вблизи микрорайона Нижняя Мостовая (площадь 11,16 га). Анализ почвы показал превышение ПДК меди, свинца, никеля и цинка. Зона воздействия — более миллиона человек.</p>
+        </div>
+        <div class="text-block">
+            <h3>Электронные отходы</h3>
+            <p>Каждый житель края выбрасывает 1–1,5 кг техники в год в обычный мусорный контейнер. Платы и аккумуляторы содержат кадмий, свинец и литий, которые отравляют почву и воду. По России перерабатывается менее 5% таких отходов.</p>
+        </div>
+    </div>
+
+    <!-- Вкладка 3: Биология -->
+    <div id="bio" class="tab-content">
+        <h2 class="page-title">Биотехнологии</h2>
+        <div class="text-block">
+            <h3>Биовыщелачивание</h3>
+            <p>Вместо токсичной пирометаллургии мы используем бактерии. Штаммы, выделенные из электронных отходов, способны извлекать до 95% меди и 96% серебра из измельченных плат за 5 дней. Это экологичная альтернатива сжиганию.</p>
+        </div>
+        <div class="text-block">
+            <h3>Биоиндикация почв</h3>
+            <p>Микробные биомаркеры (активность нитрификации, дыхание бактерий) чувствительны к тяжелым металлам. Это позволяет нам не только перерабатывать мусор, но и проводить точный экологический мониторинг загрязненных территорий Перми.</p>
+        </div>
+    </div>
+
+    <!-- Вкладка 4: ИТ-решение (Калькулятор) -->
+    <div id="it" class="tab-content">
+        <h2 class="page-title">ИТ-платформа</h2>
+        <div class="text-block" style="text-align: center;">
+            <h3>Калькулятор оценки</h3>
+            <p style="margin-bottom: 20px;">Выберите тип устройства и его состояние, чтобы узнать остаточную стоимость и экослед.</p>
+            
+            <div class="calc-form">
+                <select id="deviceType">
+                    <option value="0.15">Смартфон (150 г)</option>
+                    <option value="0.08">Батарейки (80 г)</option>
+                    <option value="0.30">Провода и кабели (300 г)</option>
+                    <option value="1.20">Ноутбук (1.2 кг)</option>
+                    <option value="2.50">Системный блок (2.5 кг)</option>
+                </select>
+
+                <select id="deviceState">
+                    <option value="1">Рабочее (есть детали)</option>
+                    <option value="0.5">Частично рабочее</option>
+                    <option value="0.1">Не рабочее (только лом)</option>
+                </select>
+
+                <input type="number" id="qty" value="1" min="1" max="100" placeholder="Кол-во, шт.">
+
+                <button class="btn" onclick="calculateEco()">Рассчитать</button>
+            </div>
+
+            <div id="resultBox" style="display: none; margin-top: 30px; padding: 25px; background: #f8f9fa; border-radius: 12px; border: 2px solid #a5d6a7; text-align: left;">
+                <p style="font-weight: 900; font-size: 20px; margin-bottom: 15px; color: var(--accent-green); text-align: center;">Результат расчета</p>
+                <div id="resultText" style="font-size: 16px; line-height: 1.8;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Вкладка 5: Экономика -->
+    <div id="economy" class="tab-content">
+        <h2 class="page-title">Экономическая выгода</h2>
+        <div class="text-block">
+            <h3>Рынок и ниша</h3>
+            <p>Рынок переработки электронного лома в России вырос с 10,6 млрд рублей в 2020 году до 34,2 млрд рублей в 2025 году. При этом география рынка смещена в Москву и Подмосковье. Пермский край в числе лидеров отсутствует, что создает свободную нишу для локального игрока.</p>
+        </div>
+        <div class="text-block">
+            <h3>Источники дохода</h3>
+            <p>1. Продажа извлеченных металлов (медь, серебро) по ценам аффинажных заводов.<br>
+               2. Продажа рабочих комплектующих (платы, экраны) ремонтным мастерским Перми.<br>
+               3. Платные услуги биоиндикации для муниципалитетов.<br>
+               4. Грантовая поддержка (Президентский фонд природы в 2025 году выделил пермским экологам 17 млн рублей).</p>
+        </div>
+    </div>
+
+    <!-- Подключаем внешний JS -->
+    <script src="script.js"></script>
+</body>
+</html>

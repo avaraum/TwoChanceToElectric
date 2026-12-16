@@ -1,0 +1,226 @@
+:root {
+    --text-dark: #111111;
+    --text-gray: #333333;
+    --accent-green: #2e7d32;
+    --bg-color: #d1e0d0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    background-color: var(--bg-color);
+    background-image: 
+        linear-gradient(135deg, rgba(227, 240, 221, 0.95) 0%, rgba(209, 224, 208, 0.9) 50%, rgba(184, 203, 183, 0.95) 100%),
+        url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+nav {
+    padding: 20px 40px;
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+nav a:hover { color: var(--accent-green); }
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.5s ease-in-out;
+    flex: 1;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.tab-content.active { display: block; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Главная */
+.hero {
+    position: relative;
+    text-align: center;
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero h1 {
+    font-weight: 900;
+    font-size: clamp(40px, 6vw, 85px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    z-index: 10;
+    text-shadow: 2px 2px 8px rgba(255,255,255,0.8);
+}
+
+.hero h1 span {
+    font-size: clamp(30px, 4vw, 55px);
+    display: block;
+    margin-bottom: 10px;
+    color: var(--accent-green);
+    text-shadow: none;
+}
+
+.hero .subtitle {
+    font-size: clamp(18px, 2vw, 22px);
+    color: var(--text-dark);
+    z-index: 10;
+    margin-top: 20px;
+    background: rgba(255,255,255,0.7);
+    padding: 15px 30px;
+    border-radius: 12px;
+    backdrop-filter: blur(5px);
+    font-weight: 900;
+    line-height: 1.5;
+}
+
+.hero .subtitle span {
+    font-weight: 400;
+    font-size: 16px;
+}
+
+.polaroid {
+    background: #fff;
+    padding: 15px 15px 50px 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    position: absolute;
+    transition: transform 0.3s ease, z-index 0.3s;
+    z-index: 5;
+}
+
+.polaroid:hover {
+    transform: scale(1.08) rotate(0deg) !important;
+    z-index: 20;
+}
+
+.polaroid img {
+    width: 100%;
+    height: 250px;
+    display: block;
+    object-fit: cover;
+    border: 1px solid #eee;
+}
+
+.polaroid.left { left: 5%; top: 15%; transform: rotate(-8deg); width: 260px; }
+.polaroid.right { right: 5%; bottom: 15%; transform: rotate(6deg); width: 280px; }
+
+/* Внутренние страницы */
+.page-title {
+    font-weight: 900;
+    font-size: clamp(32px, 5vw, 48px);
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--text-dark);
+    text-shadow: 1px 1px 4px rgba(255,255,255,0.8);
+}
+
+.text-block {
+    background: rgba(255, 255, 255, 0.85);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+}
+
+.text-block h3 {
+    font-weight: 900;
+    font-size: 24px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    color: var(--accent-green);
+}
+
+.text-block p {
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 10px;
+    color: var(--text-gray);
+}
+
+/* Кнопки и формы */
+.btn {
+    display: inline-block;
+    background: var(--text-dark);
+    color: #fff;
+    padding: 16px 36px;
+    font-weight: 900;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    width: 100%;
+}
+
+.btn:hover { background: var(--accent-green); transform: translateY(-2px); }
+
+.calc-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.calc-form select, .calc-form input {
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    background: #fff;
+}
+
+/* Адаптивность */
+@media (max-width: 1024px) {
+    .polaroid.left { left: 2%; top: 10%; width: 220px; }
+    .polaroid.right { right: 2%; bottom: 10%; width: 240px; }
+}
+
+@media (max-width: 768px) {
+    .polaroid { display: none; }
+    nav { flex-wrap: wrap; padding: 15px; gap: 15px; }
+    .hero h1 { font-size: 38px; }
+    .hero h1 span { font-size: 24px; }
+    .text-block { padding: 25px; }
+}
